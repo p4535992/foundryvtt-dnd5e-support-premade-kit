@@ -9,7 +9,9 @@ export const OPTIONAL_MODULES = Object.freeze({
         ids: ['JB2A_DnD5e', 'jb2a_patreon'],
         title: /\bJB2A\b|Jules\s*(?:&|and)\s*Ben/i
     },
+    // Diagnostic only: upstream modules are not needed for the staged media.
     animatedSpellEffectsCartoon: {ids: ['animated-spell-effects-cartoon']},
+    animatedSpellEffectsClassic: {ids: ['animated-spell-effects']},
     gambitsPremades: {ids: ['gambits-premades']},
     midiItemShowcaseCommunity: {ids: ['midi-item-showcase-community']},
     universalAnimations: {ids: ['universal-animations']},

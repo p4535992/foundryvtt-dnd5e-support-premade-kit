@@ -2,9 +2,11 @@ import {MODULE_ID, CAT_ID} from './constants.mjs';
 import {getCATApi, registerMacros, registerSource} from './integrations/cat.mjs';
 import {getCPRStatus} from './integrations/cpr.mjs';
 import {getOptionalModuleStatus} from './integrations/optional.mjs';
+import {createAnimationLibrary} from './animations/library.mjs';
 import {collectMacros} from './macros/index.mjs';
 import {registerSettings, debug, reportError} from './settings.mjs';
 
+const animationLibrary = createAnimationLibrary();
 const state = {
     macros: 'pending',
     macroCount: 0,
@@ -23,14 +25,23 @@ function getStatus() {
             apiAvailable: Boolean(globalThis.cat?.api)
         },
         cpr: getCPRStatus(),
-        optionalModules: getOptionalModuleStatus()
+        optionalModules: getOptionalModuleStatus(),
+        animations: animationLibrary.getStatus()
     };
 }
 
 Hooks.once('init', () => {
     registerSettings();
-    game.modules.get(MODULE_ID).api = Object.freeze({getStatus});
+    game.modules.get(MODULE_ID).api = Object.freeze({
+        getStatus,
+        getAnimationAssets: animationLibrary.getAssets,
+        getAnimationAssetPath: animationLibrary.getAssetPath
+    });
 });
+
+// Load local media independently of CAT; register only our own database namespace.
+Hooks.once('ready', () => { void animationLibrary.load(); });
+Hooks.once('sequencer.ready', () => { void animationLibrary.registerSequencer(); });
 
 // CAT initializes its API during init and CPR also registers macros at setup.
 Hooks.once('setup', () => {

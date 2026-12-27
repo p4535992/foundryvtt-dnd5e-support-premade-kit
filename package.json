@@ -5,9 +5,12 @@
   "type": "module",
   "description": "Companion automation module for Foundry VTT D&D5e and CAT.",
   "scripts": {
-    "test": "node --test"
+    "test": "node --test",
+    "assets:prepare": "node tools/prepare-animation-assets.mjs"
   },
-  "engines": {"node": ">=20"},
+  "engines": {
+    "node": ">=20"
+  },
   "repository": {
     "type": "git",
     "url": "git+https://github.com/p4535992/foundryvtt-dnd5e-support-premade-kit.git"

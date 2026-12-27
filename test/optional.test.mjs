@@ -19,13 +19,13 @@ test('CAT remains required and optional modules never become hard dependencies',
     const recommended = manifest.relationships.recommends.map(mod => mod.id);
     assert.equal(new Set(recommended).size, recommended.length);
     assert.deepEqual(recommended.sort(), Object.entries(OPTIONAL_MODULES)
-        .filter(([key]) => !['jb2a', 'bossLoot'].includes(key))
+        .filter(([key]) => !['jb2a', 'bossLoot', 'animatedSpellEffectsCartoon', 'animatedSpellEffectsClassic'].includes(key))
         .flatMap(([, spec]) => spec.ids).sort());
 });
 
 test('all optional integrations are reported as absent on a minimal installation', () => {
     const status = getOptionalModuleStatus(new Map());
-    assert.equal(Object.keys(status).length, 12);
+    assert.equal(Object.keys(status).length, 13);
     for (const entry of Object.values(status)) {
         assert.deepEqual(entry, {installed: false, active: false, modules: []});
     }

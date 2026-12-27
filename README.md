@@ -44,17 +44,63 @@ hard dependency of the kit; individual future automations may need them.
 | --- | --- | --- | --- |
 | [Sequencer](https://foundryvtt.com/packages/sequencer/) | 4.3.2 | 13–14 (verified 14) | Animation and effect playback |
 | Jules & Ben's Animated Assets (JB2A) — [Free](https://foundryvtt.com/packages/JB2A_DnD5e) / [Patreon & documentation](https://jb2a.com/) | 0.9.5 (Free); Patreon version not established from the catalog | Free: 10+ (verified 14) | Alternative asset providers; Patreon compatibility not independently verified |
-| [Animated Spell Effects: Cartoon (Chris's fork)](https://github.com/chrisk123999/animated-spell-effects-cartoon) — [Original catalog entry](https://foundryvtt.com/packages/animated-spell-effects-cartoon) | 0.4.5 (original) | 0.5.5–10.291 (verified 10) | ⚠️ Original catalog release does not support V14; fork compatibility is not established by this catalog entry |
+| [Animated Spell Effects: Cartoon (jendave)](https://github.com/jendave/animated-spell-effects-cartoon) — [Original catalog entry](https://foundryvtt.com/packages/animated-spell-effects-cartoon) | 0.4.5 (original catalog release) | Original: 0.5.5–10.291; jendave source manifest: minimum 11, verified 14 | Integrated asset source; no separate module required |
+| [Animated Spell Effects (classic)](https://github.com/jackkerouac/animated-spell-effects) | Source manifest: 0.6.5 (not a catalog version) | Source declares compatibility with 0.7.9 only | Integrated asset source; legacy scripts not loaded |
 
-No animation or animation-specific asset is shipped in this scaffold.
+### Integrated animation asset libraries
+
+Both Jack Kerouac collections are integrated as pinned Git submodules and
+locally staged media, rather than installing old Foundry modules. The sources
+are credited and licensed separately in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+
+| Library | WebM | OGG | Source |
+| --- | ---: | ---: | --- |
+| Cartoon | 845 | 151 | [jendave](https://github.com/jendave/animated-spell-effects-cartoon) |
+| Classic | 376 | 0 | [jackkerouac](https://github.com/jackkerouac/animated-spell-effects) |
+| Total | 1,221 | 151 | About 1.33 GB of media |
+
+From a Git checkout, download the pinned submodules and prepare the assets:
+
+```sh
+git submodule update --init
+npm run assets:prepare
+```
+
+The preparation tool verifies the pinned commits and the SHA-1 Git blob hash
+of each copied media file, checks expected counts and bytes, and retains
+the original license and notices. It creates `assets/animated-spell-effects/`
+with a local index and the original WebM and OGG media. Allow disk space
+for the upstream checkouts and the generated copy. Move the generated
+directory aside before preparing again. The media itself is not duplicated
+in this repository's Git history; a GitHub source ZIP does not contain the
+submodule contents or prepared output. No automatic download is performed
+at Foundry startup.
+
+When Sequencer is active, the kit registers its own database at
+`sequencer.ready` using the namespace `dnd5e-support-premade-kit-ase`.
+Paths are based on the original filenames. Sounds are available through the
+kit's asset API. For example, after preparing the libraries:
+
+```js
+const api = game.modules.get('dnd5e-support-premade-kit').api;
+const assets = await api.getAnimationAssets();
+const file = await api.getAnimationAssetPath('classic.spell-effects.air.air_gust_circle_01');
+// With Sequencer and a prepared index:
+// await new Sequence().effect().file('dnd5e-support-premade-kit-ase.classic.spell-effects.air.air_gust_circle_01').atLocation(token).play();
+```
+
+The kit does not register in the upstream namespaces or execute the original
+module scripts. This integration is for future kit automations, not a
+transparent replacement for animation paths hardcoded by CPR or other modules.
 
 > [!WARNING]
-> The official catalog release of Animated Spell Effects: Cartoon (0.4.5)
-> declares a maximum Foundry version of 10.291. CPR references Chris's fork
-> separately; the original catalog entry is not evidence that the fork works
-> on V14. Check the fork's own manifest and test it before using it. Do not
-> install the original catalog release in a V14 world expecting supported
-> operation.
+> The original Cartoon catalog release (0.4.5) declares a maximum Foundry
+> version of 10.291; the classic source contains legacy Foundry scripts.
+> Neither old module needs to be installed for this integration. The jendave
+> manifest declares V14 verification, but the kit's own asset adapter and
+> media playback still require a real V14 world test. Future release
+> packaging must include the prepared assets and notices only after
+> confirming applicable redistribution rights and GPL obligations.
 
 ## Optional module ecosystem
 
@@ -89,8 +135,8 @@ active; it does not yet implement feature-specific integrations with them.
 
 The manifest recommends known candidate module IDs without making them required.
 The recommendations are an ecosystem inventory, not a guarantee of
-compatibility; the two legacy catalog entries identified above must not be
-treated as supported V14 installations. Optional IDs and API versions have not
+compatibility; Universal Animations must not be treated as a supported V14 installation.
+The two Animated Spell Effects source modules are not manifest recommendations. Optional IDs and API versions have not
 been independently checked against all of the providers' manifests. JB2A
 variants and Boss Loot / BLFX are deliberately not individual manifest
 recommendations: asset variants are alternatives, and exact package IDs can
@@ -103,7 +149,7 @@ and documented API; title matches alone are not an API contract.
 Independent premade spells, items, class and monster features, with separate
 2014 and 2024 rulesets; opt-in mechanics and quality-of-life extensions;
 optional animation and third-party interoperability. The current version
-provides the registration infrastructure and diagnostics only.
+provides the registration infrastructure, animation asset integration and diagnostics.
 
 ## Design
 
@@ -129,12 +175,17 @@ scripts/
     cat.mjs                  CAT API adapter
     cpr.mjs                  Optional CPR detection
     optional.mjs             Optional ecosystem diagnostics
+  animations/                Local asset catalog and Sequencer adapter
   macros/
     index.mjs                Namespaced registration and validation
     all.mjs                  Shared rules
     legacy.mjs               D&D5e 2014
     modern.mjs               D&D5e 2024
     generic.mjs              Generic automations
+assets/                      Source lock and generated local media
+vendor/                      Pinned upstream Git submodules
+tools/                       Local asset preparation
+licenses/                    Third-party license text
 lang/                        English and Italian localization
 packData/                    Future compendium source data
 test/                        Node unit and lifecycle tests
@@ -177,6 +228,8 @@ Item compendium only when there is real content, then declare it in `module.json
 
 The project layout and registration lifecycle are inspired by CPR. CAT is used
 as an external dependency, not vendored. See the upstream projects for their
-respective MIT license notices. No upstream source files, compendium data or
-assets are bundled here. A license for this new project has not yet been selected
-by its owner.
+respective MIT license notices. The two animation libraries are referenced as pinned upstream submodules and
+staged locally without copying their original scripts into the runtime. See
+[THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) for original authors, GPL v3
+license links and distribution considerations. A license for this new project's
+own code has not yet been selected by its owner.

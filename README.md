@@ -17,12 +17,12 @@ development manifests, rather than a verified combination of released versions.
 
 | Component | Minimum / target | Requirement |
 | --- | --- | --- |
-| Foundry VTT | 14.371 (v14) | Platform |
-| D&D5e (`dnd5e`) | 6.1.0–6.999 | System |
-| Coven's Automation Toolkit (`cat`) | 1.0.1 | Direct dependency |
-| Midi-QOL (`midi-qol`) | 14.7.4 | Required by CAT |
-| Dynamic Active Effects (`dae`) | 14.6.12 | Required by CAT |
-| libWrapper (`lib-wrapper`) | As specified by CAT | Required by CAT |
+| [Foundry VTT](https://foundryvtt.com/) | 14.371 (v14) | Platform |
+| [D&D5e](https://foundryvtt.com/packages/dnd5e) (`dnd5e`) | 6.1.0–6.999 | System |
+| [Coven's Automation Toolkit](https://github.com/chrisk123999/covens-automation-toolkit) (`cat`) | 1.0.1 | Direct dependency |
+| [Midi-QOL](https://foundryvtt.com/packages/midi-qol) (`midi-qol`) | 14.7.4 | Required by CAT |
+| [Dynamic Active Effects](https://foundryvtt.com/packages/dae) (`dae`) | 14.6.12 | Required by CAT |
+| [libWrapper](https://foundryvtt.com/packages/lib-wrapper) (`lib-wrapper`) | As specified by CAT | Required by CAT |
 
 Install CAT and its dependencies according to its manifest. This kit currently
 calls only CAT's public API. The versions above are development targets, not
@@ -35,8 +35,8 @@ hard dependency of the kit; individual future automations may need them.
 
 | Module | Purpose |
 | --- | --- |
-| Sequencer | Animation and effect playback |
-| Jules & Ben's Animated Assets (JB2A) | Free or Patreon asset provider (alternatives) |
+| [Sequencer](https://foundryvtt.com/packages/sequencer/) | Animation and effect playback |
+| Jules & Ben's Animated Assets (JB2A) — [Free](https://foundryvtt.com/packages/JB2A_DnD5e) / [Patreon & documentation](https://jb2a.com/) | Free or Patreon asset provider (alternatives) |
 | [Animated Spell Effects: Cartoon](https://github.com/chrisk123999/animated-spell-effects-cartoon/releases/download/0.4.6/module.json) | Additional animated assets |
 
 No animation or animation-specific asset is shipped in this scaffold.
@@ -50,14 +50,14 @@ active; it does not yet implement feature-specific integrations with them.
 | Module | Planned integration area |
 | --- | --- |
 | [Cauldron of Plentiful Resources](https://github.com/chrisk123999/chris-premades) | Coexistence with an independent CAT source |
-| Gambit's Premades | Automation coexistence |
-| Midi Item Showcase Community | Automation coexistence |
-| Universal Animations | Animation interoperability |
-| Visual Active Effects | Active effect presentation |
-| D&D Beyond Importer | Imported item compatibility |
-| Tidy5e Sheet | Character and item sheet compatibility |
-| Token Magic FX | Token effects |
-| Boss Loot / BLFX | Asset and animation interoperability |
+| [Gambit's Premades](https://foundryvtt.com/packages/gambits-premades) | Automation coexistence |
+| [Midi Item Showcase Community](https://foundryvtt.com/packages/midi-item-showcase-community) | Automation coexistence |
+| [Universal Animations](https://foundryvtt.com/packages/universal-animations) | Animation interoperability |
+| [Visual Active Effects](https://foundryvtt.com/packages/visual-active-effects) | Active effect presentation |
+| [D&D Beyond Importer](https://foundryvtt.com/packages/ddb-importer/) | Imported item compatibility |
+| [Tidy5e Sheet](https://foundryvtt.com/packages/tidy5e-sheet/) | Character and item sheet compatibility |
+| [Token Magic FX](https://foundryvtt.com/packages/tokenmagic) | Token effects |
+| [Boss Loot / BLFX](https://foundryvtt.com/creators/boss-loot/) — [Animation Editor](https://foundryvtt.com/packages/boss-loot-assets-premium) | Asset and animation interoperability |
 
 The manifest recommends known candidate module IDs without making them required.
 Optional IDs and API versions have not been independently checked against all

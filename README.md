@@ -12,34 +12,49 @@ modified by enabling this version.
 
 ## Required modules
 
-The initial version targets the requirements in the upstream CPR and CAT
-development manifests, rather than a verified combination of released versions.
+The initial version targets Foundry VTT 14.371 and D&D5e 6.1.x, based on the
+upstream CPR and CAT manifests.
 
-| Component | Minimum / target | Requirement |
-| --- | --- | --- |
-| [Foundry VTT](https://foundryvtt.com/) | 14.371 (v14) | Platform |
-| [D&D5e](https://foundryvtt.com/packages/dnd5e) (`dnd5e`) | 6.1.0–6.999 | System |
-| [Coven's Automation Toolkit](https://github.com/chrisk123999/covens-automation-toolkit) (`cat`) | 1.0.1 | Direct dependency |
-| [Midi-QOL](https://foundryvtt.com/packages/midi-qol) (`midi-qol`) | 14.7.4 | Required by CAT |
-| [Dynamic Active Effects](https://foundryvtt.com/packages/dae) (`dae`) | 14.6.12 | Required by CAT |
-| [libWrapper](https://foundryvtt.com/packages/lib-wrapper) (`lib-wrapper`) | As specified by CAT | Required by CAT |
+The following tables are a snapshot of the latest listed releases in the
+official Foundry VTT catalog, checked on **2026-12-27**. For Foundry itself,
+the version is from the official release notes. The catalog version is
+informational, not a new minimum requirement. "Verified" refers to the
+publisher's declared Foundry compatibility, not testing by this project.
+Click a module's catalog link for the current release information.
+
+| Component | Minimum / target | Latest catalog version | Foundry compatibility of that release | Requirement |
+| --- | --- | --- | --- | --- |
+| [Foundry VTT](https://foundryvtt.com/) | 14.371 (v14) | [14.371](https://foundryvtt.com/releases/14.371) | V14 stable | Platform |
+| [D&D5e](https://foundryvtt.com/packages/dnd5e) (`dnd5e`) | 6.1.0–6.999 | 6.1.2 | 14.367+ (verified 14) | System |
+| [Coven's Automation Toolkit](https://github.com/chrisk123999/covens-automation-toolkit) (`cat`) — [Catalog](https://foundryvtt.com/packages/cat) | 1.0.1 | 1.0.1 | 14–14 (verified 14) | Direct dependency |
+| [Midi-QOL](https://foundryvtt.com/packages/midi-qol) (`midi-qol`) | 14.7.4 | 14.7.5 | 14.371–14.999 (verified 14.371) | Required by CAT |
+| [Dynamic Active Effects](https://foundryvtt.com/packages/dae) (`dae`) | 14.6.12 | 14.6.14 | 14.371–14.999 (verified 14.371) | Required by CAT |
+| [libWrapper](https://foundryvtt.com/packages/lib-wrapper) (`lib-wrapper`) | As specified by CAT | 1.13.5.1 | 0.6.5+ (verified 14) | Required by CAT |
 
 Install CAT and its dependencies according to its manifest. This kit currently
-calls only CAT's public API. The versions above are development targets, not
-claims of compatibility testing in a live world.
+calls only CAT's public API. These versions are not claims of compatibility
+testing in a live world.
 
 ## Modules for animations (optional)
 
 The animation ecosystem follows the CPR README. None of these packages is a
 hard dependency of the kit; individual future automations may need them.
 
-| Module | Purpose |
-| --- | --- |
-| [Sequencer](https://foundryvtt.com/packages/sequencer/) | Animation and effect playback |
-| Jules & Ben's Animated Assets (JB2A) — [Free](https://foundryvtt.com/packages/JB2A_DnD5e) / [Patreon & documentation](https://jb2a.com/) | Free or Patreon asset provider (alternatives) |
-| [Animated Spell Effects: Cartoon](https://github.com/chrisk123999/animated-spell-effects-cartoon) | Additional animated assets |
+| Module | Latest catalog version | Foundry compatibility of that release | Purpose / notes |
+| --- | --- | --- | --- |
+| [Sequencer](https://foundryvtt.com/packages/sequencer/) | 4.3.2 | 13–14 (verified 14) | Animation and effect playback |
+| Jules & Ben's Animated Assets (JB2A) — [Free](https://foundryvtt.com/packages/JB2A_DnD5e) / [Patreon & documentation](https://jb2a.com/) | 0.9.5 (Free); Patreon version not established from the catalog | Free: 10+ (verified 14) | Alternative asset providers; Patreon compatibility not independently verified |
+| [Animated Spell Effects: Cartoon (Chris's fork)](https://github.com/chrisk123999/animated-spell-effects-cartoon) — [Original catalog entry](https://foundryvtt.com/packages/animated-spell-effects-cartoon) | 0.4.5 (original) | 0.5.5–10.291 (verified 10) | ⚠️ Original catalog release does not support V14; fork compatibility is not established by this catalog entry |
 
 No animation or animation-specific asset is shipped in this scaffold.
+
+> [!WARNING]
+> The official catalog release of Animated Spell Effects: Cartoon (0.4.5)
+> declares a maximum Foundry version of 10.291. CPR references Chris's fork
+> separately; the original catalog entry is not evidence that the fork works
+> on V14. Check the fork's own manifest and test it before using it. Do not
+> install the original catalog release in a V14 world expecting supported
+> operation.
 
 ## Optional module ecosystem
 
@@ -47,26 +62,41 @@ These are the companion modules listed in the upstream CPR README, plus CPR
 itself. The initial implementation only reports whether they are installed and
 active; it does not yet implement feature-specific integrations with them.
 
-| Module | Planned integration area |
-| --- | --- |
-| [Cauldron of Plentiful Resources](https://github.com/chrisk123999/chris-premades) | Coexistence with an independent CAT source |
-| [Gambit's Premades](https://foundryvtt.com/packages/gambits-premades) | Automation coexistence |
-| [Midi Item Showcase Community](https://foundryvtt.com/packages/midi-item-showcase-community) | Automation coexistence |
-| [Universal Animations](https://foundryvtt.com/packages/universal-animations) | Animation interoperability |
-| [Visual Active Effects](https://foundryvtt.com/packages/visual-active-effects) | Active effect presentation |
-| [D&D Beyond Importer](https://foundryvtt.com/packages/ddb-importer/) | Imported item compatibility |
-| [Tidy5e Sheet](https://foundryvtt.com/packages/tidy5e-sheet/) | Character and item sheet compatibility |
-| [Token Magic FX](https://foundryvtt.com/packages/tokenmagic) | Token effects |
-| [Boss Loot / BLFX](https://foundryvtt.com/creators/boss-loot/) — [Animation Editor](https://foundryvtt.com/packages/boss-loot-assets-premium) | Asset and animation interoperability |
+| Module | Latest catalog version | Foundry compatibility of that release | Planned integration area / notes |
+| --- | --- | --- | --- |
+| [Cauldron of Plentiful Resources](https://github.com/chrisk123999/chris-premades) — [Catalog](https://foundryvtt.com/packages/chris-premades) | 2.2.1 | 14–14 (verified 14) | Coexistence with an independent CAT source |
+| [Gambit's Premades](https://foundryvtt.com/packages/gambits-premades) | 3.0.8 | 14.369–14 (verified 14) | Automation coexistence |
+| [Midi Item Showcase Community](https://foundryvtt.com/packages/midi-item-showcase-community) | 2.6.1 | 14–14.999 (verified 14.369) | Automation coexistence |
+| [Universal Animations](https://foundryvtt.com/packages/universal-animations) | 0.4.0 | 13–13.999 (verified 13.348) | ⚠️ No V14-compatible release listed; animation interoperability deferred |
+| [Visual Active Effects](https://foundryvtt.com/packages/visual-active-effects) | 14.0.3 | 14–14 (verified 14) | Active effect presentation; V14 release is available |
+| [D&D Beyond Importer](https://foundryvtt.com/packages/ddb-importer/) | 7.7.0 | 14–14 (verified 14) | Imported item compatibility |
+| [Tidy5e Sheet](https://foundryvtt.com/packages/tidy5e-sheet/) | 15.3.0 | 14+ (verified 14) | Character and item sheet compatibility |
+| [Token Magic FX](https://foundryvtt.com/packages/tokenmagic) | 0.8.4 | 14–14 (verified 14.363) | Token effects |
+| [Boss Loot / BLFX](https://foundryvtt.com/creators/boss-loot/) — [Free](https://foundryvtt.com/packages/boss-loot-assets-free) / [Premium](https://foundryvtt.com/packages/boss-loot-assets-premium) | 2.4.9 (Free); 3.6.4 (Premium) | Free: 13–14 (verified 14.369); Premium: 14–14 (verified 14.371) | Asset and animation interoperability; D&D5e 6.x editor support not established by catalog descriptions |
+
+> [!WARNING]
+> Universal Animations 0.4.0 has a declared maximum Foundry version of
+> 13.999. No V14-compatible release was listed in the official catalog at
+> the snapshot date. Do not rely on it for V14 features until a compatible
+> release is available and tested.
+
+> [!NOTE]
+> Visual Active Effects 14.0.3 explicitly supports Foundry V14. Its older
+> update date alone does not make it incompatible. Packages verified on an
+> earlier V14 build are not necessarily verified on 14.371 specifically.
+> Foundry compatibility alone also does not establish D&D5e 6.x compatibility
+> or interoperability with this kit, CAT, or other installed modules.
 
 The manifest recommends known candidate module IDs without making them required.
-Optional IDs and API versions have not been independently checked against all
-of the providers' manifests. JB2A variants and Boss Loot / BLFX are deliberately
-not individual manifest recommendations: asset variants are alternatives, and
-exact package IDs can vary. Their diagnostic entries may match an installed
-module's display title as well as a known ID. Before adding an integration,
-verify its precise module ID and documented API; title matches alone are not
-an API contract.
+The recommendations are an ecosystem inventory, not a guarantee of
+compatibility; the two legacy catalog entries identified above must not be
+treated as supported V14 installations. Optional IDs and API versions have not
+been independently checked against all of the providers' manifests. JB2A
+variants and Boss Loot / BLFX are deliberately not individual manifest
+recommendations: asset variants are alternatives, and exact package IDs can
+vary. Their diagnostic entries may match an installed module's display title as
+well as a known ID. Before adding an integration, verify its precise module ID
+and documented API; title matches alone are not an API contract.
 
 ## Main features (planned)
 

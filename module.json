@@ -1,0 +1,97 @@
+{
+  "id": "dnd5e-support-premade-kit",
+  "title": "D&D5e Support Premade Kit",
+  "description": "Independent premade automations and extensions for D&D5e using Coven's Automation Toolkit, designed to coexist with Cauldron of Plentiful Resources.",
+  "version": "0.1.0",
+  "compatibility": {
+    "minimum": "14.371",
+    "maximum": "14"
+  },
+  "authors": [
+    {
+      "name": "p4535992",
+      "url": "https://github.com/p4535992"
+    }
+  ],
+  "esmodules": [
+    "scripts/module.mjs"
+  ],
+  "languages": [
+    {
+      "lang": "en",
+      "name": "English",
+      "path": "lang/en.json"
+    },
+    {
+      "lang": "it",
+      "name": "Italiano",
+      "path": "lang/it.json"
+    }
+  ],
+  "relationships": {
+    "systems": [
+      {
+        "id": "dnd5e",
+        "type": "system",
+        "compatibility": {
+          "minimum": "6.1.0",
+          "maximum": "6.999"
+        }
+      }
+    ],
+    "requires": [
+      {
+        "id": "cat",
+        "type": "module",
+        "compatibility": {
+          "minimum": "1.0.1"
+        }
+      }
+    ],
+    "recommends": [
+      {
+        "id": "chris-premades",
+        "type": "module"
+      },
+      {
+        "id": "sequencer",
+        "type": "module"
+      },
+      {
+        "id": "animated-spell-effects-cartoon",
+        "type": "module"
+      },
+      {
+        "id": "gambits-premades",
+        "type": "module"
+      },
+      {
+        "id": "midi-item-showcase-community",
+        "type": "module"
+      },
+      {
+        "id": "universal-animations",
+        "type": "module"
+      },
+      {
+        "id": "visual-active-effects",
+        "type": "module"
+      },
+      {
+        "id": "ddb-importer",
+        "type": "module"
+      },
+      {
+        "id": "tidy5e-sheet",
+        "type": "module"
+      },
+      {
+        "id": "tokenmagic",
+        "type": "module"
+      }
+    ]
+  },
+  "packs": [],
+  "url": "https://github.com/p4535992/foundryvtt-dnd5e-support-premade-kit",
+  "readme": "README.md"
+}

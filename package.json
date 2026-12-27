@@ -1,0 +1,15 @@
+{
+  "name": "dnd5e-support-premade-kit",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Companion automation module for Foundry VTT D&D5e and CAT.",
+  "scripts": {
+    "test": "node --test"
+  },
+  "engines": {"node": ">=20"},
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/p4535992/foundryvtt-dnd5e-support-premade-kit.git"
+  }
+}

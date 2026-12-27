@@ -1,0 +1,10 @@
+{
+  "DND5ESUPPORTPREMADEKIT": {
+    "Settings": {
+      "Debug": {
+        "Name": "Abilita il log di debug",
+        "Hint": "Mostra nella console del browser le informazioni di inizializzazione e integrazione di Premade Kit."
+      }
+    }
+  }
+}

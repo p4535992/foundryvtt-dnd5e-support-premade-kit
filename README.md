@@ -37,7 +37,7 @@ hard dependency of the kit; individual future automations may need them.
 | --- | --- |
 | [Sequencer](https://foundryvtt.com/packages/sequencer/) | Animation and effect playback |
 | Jules & Ben's Animated Assets (JB2A) — [Free](https://foundryvtt.com/packages/JB2A_DnD5e) / [Patreon & documentation](https://jb2a.com/) | Free or Patreon asset provider (alternatives) |
-| [Animated Spell Effects: Cartoon](https://github.com/chrisk123999/animated-spell-effects-cartoon/releases/download/0.4.6/module.json) | Additional animated assets |
+| [Animated Spell Effects: Cartoon](https://github.com/chrisk123999/animated-spell-effects-cartoon) | Additional animated assets |
 
 No animation or animation-specific asset is shipped in this scaffold.
 

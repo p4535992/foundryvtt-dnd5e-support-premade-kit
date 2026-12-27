@@ -1,6 +1,0 @@
-[submodule "vendor/animated-spell-effects-cartoon"]
-	path = vendor/animated-spell-effects-cartoon
-	url = https://github.com/jendave/animated-spell-effects-cartoon.git
-[submodule "vendor/animated-spell-effects"]
-	path = vendor/animated-spell-effects
-	url = https://github.com/jackkerouac/animated-spell-effects.git

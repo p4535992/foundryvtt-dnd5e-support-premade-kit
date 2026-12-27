@@ -16,6 +16,7 @@ export function createAnimationLibrary({
     let state = 'pending';
     let registration = 'pending';
     let error = null;
+    let complete = false;
     let loadPromise;
     let registerPromise;
 
@@ -27,6 +28,7 @@ export function createAnimationLibrary({
                     state = 'not-prepared';
                 } else {
                     entries = buildAssetCatalog(data);
+                    complete = data.complete === true;
                     state = 'ready';
                 }
             } catch (cause) {
@@ -75,7 +77,7 @@ export function createAnimationLibrary({
 
     function getStatus() {
         return {
-            state, registration, error, namespace: ANIMATION_NAMESPACE,
+            state, registration, error, complete, namespace: ANIMATION_NAMESPACE,
             videoCount: entries.filter(asset => asset.type === 'video').length,
             audioCount: entries.filter(asset => asset.type === 'audio').length
         };

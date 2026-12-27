@@ -6,7 +6,7 @@
   "description": "Companion automation module for Foundry VTT D&D5e and CAT.",
   "scripts": {
     "test": "node --test",
-    "assets:prepare": "node tools/prepare-animation-assets.mjs"
+    "assets:import": "node tools/import-animation-assets.mjs"
   },
   "engines": {
     "node": ">=20"

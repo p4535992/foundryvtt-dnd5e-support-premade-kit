@@ -49,58 +49,60 @@ hard dependency of the kit; individual future automations may need them.
 
 ### Integrated animation asset libraries
 
-Both Jack Kerouac collections are integrated as pinned Git submodules and
-locally staged media, rather than installing old Foundry modules. The sources
-are credited and licensed separately in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+Both Jack Kerouac collections use regular, versioned media files inside
+`assets/animated-spell-effects/`. No Git submodule or separate installation
+of the legacy animation modules is required for the files present here.
+Sources, credits and original licenses are recorded in
+[THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 
-| Library | WebM | OGG | Source |
-| --- | ---: | ---: | --- |
-| Cartoon | 845 | 151 | [jendave](https://github.com/jendave/animated-spell-effects-cartoon) |
-| Classic | 376 | 0 | [jackkerouac](https://github.com/jackkerouac/animated-spell-effects) |
-| Total | 1,221 | 151 | About 1.33 GB of media |
+| Library | WebM currently committed / upstream | OGG currently committed / upstream |
+| --- | ---: | ---: |
+| [Cartoon](https://github.com/jendave/animated-spell-effects-cartoon) | 7 / 845 | 4 / 151 |
+| [Classic](https://github.com/jackkerouac/animated-spell-effects) | 7 / 376 | 0 / 0 |
+| Total | 14 / 1,221 | 4 / 151 |
 
-From a Git checkout, download the pinned submodules and prepare the assets:
+> [!IMPORTANT]
+> This is a partial initial import, not the full 1.33 GB asset library.
+> Eighteen media files (1,104,877 bytes) are committed as original Git blobs.
+> The current index describes only files actually included. Complete the
+> import locally using the procedure below, then commit the remaining files.
+
+From a clean Git checkout with Node.js 20+ and Git installed:
 
 ```sh
-git submodule update --init
-npm run assets:prepare
+npm run assets:import
+npm test
+git add assets/animated-spell-effects
+git commit -m "Vendor complete pinned animation libraries"
 ```
 
-The preparation tool verifies the pinned commits and the SHA-1 Git blob hash
-of each copied media file, checks expected counts and bytes, and retains
-the original license and notices. It creates `assets/animated-spell-effects/`
-with a local index and the original WebM and OGG media. Allow disk space
-for the upstream checkouts and the generated copy. Move the generated
-directory aside before preparing again. The media itself is not duplicated
-in this repository's Git history; a GitHub source ZIP does not contain the
-submodule contents or prepared output. No automatic download is performed
-at Foundry startup.
+The importer fetches the pinned revisions into temporary Git repositories,
+copies the media and original notices as regular files, checks the Git blob
+hashes, counts and byte totals, and generates the local asset index. It does
+not commit or push automatically. Push the resulting commit using your own
+Git credentials after reviewing the import. The assets are not Git-ignored.
+The module itself does not contact the upstream repositories at runtime.
 
 When Sequencer is active, the kit registers its own database at
 `sequencer.ready` using the namespace `dnd5e-support-premade-kit-ase`.
 Paths are based on the original filenames. Sounds are available through the
-kit's asset API. For example, after preparing the libraries:
+kit's asset API. For example, with the current committed files:
 
 ```js
 const api = game.modules.get('dnd5e-support-premade-kit').api;
 const assets = await api.getAnimationAssets();
-const file = await api.getAnimationAssetPath('classic.spell-effects.air.air_gust_circle_01');
-// With Sequencer and a prepared index:
-// await new Sequence().effect().file('dnd5e-support-premade-kit-ase.classic.spell-effects.air.air_gust_circle_01').atLocation(token).play();
+const file = await api.getAnimationAssetPath('classic.spell-effects.air.clouds_lightning_circle_01');
+// With Sequencer:
+// await new Sequence().effect().file('dnd5e-support-premade-kit-ase.classic.spell-effects.air.clouds_lightning_circle_01').atLocation(token).play();
 ```
 
-The kit does not register in the upstream namespaces or execute the original
-module scripts. This integration is for future kit automations, not a
-transparent replacement for animation paths hardcoded by CPR or other modules.
+The adapter does not execute the old upstream scripts or overwrite their
+database namespaces. It is not a transparent replacement for animation paths
+hardcoded by CPR or other modules. Real Foundry V14 playback testing and
+applicable redistribution rights and GPL obligations still require review.
 
-> [!WARNING]
-> The original Cartoon catalog release (0.4.5) declares a maximum Foundry
-> version of 10.291; the classic source contains legacy Foundry scripts.
-> Neither old module needs to be installed for this integration. The jendave
-> manifest declares V14 verification, but the kit's own asset adapter and
-> media playback still require a real V14 world test. Future release
-> packaging must include the prepared assets and notices only after
-> confirming applicable redistribution rights and GPL obligations.
+See [assets/README.md](assets/README.md) for the import procedure and the
+meaning of the index's completeness flag.
 
 ## Optional module ecosystem
 
@@ -149,7 +151,8 @@ and documented API; title matches alone are not an API contract.
 Independent premade spells, items, class and monster features, with separate
 2014 and 2024 rulesets; opt-in mechanics and quality-of-life extensions;
 optional animation and third-party interoperability. The current version
-provides the registration infrastructure, animation asset integration and diagnostics.
+provides the registration infrastructure, a partial versioned animation library
+and diagnostics.
 
 ## Design
 
@@ -182,9 +185,8 @@ scripts/
     legacy.mjs               D&D5e 2014
     modern.mjs               D&D5e 2024
     generic.mjs              Generic automations
-assets/                      Source lock and generated local media
-vendor/                      Pinned upstream Git submodules
-tools/                       Local asset preparation
+assets/                      Source lock and versioned local media
+tools/                       Local full-library importer
 licenses/                    Third-party license text
 lang/                        English and Italian localization
 packData/                    Future compendium source data
@@ -228,8 +230,9 @@ Item compendium only when there is real content, then declare it in `module.json
 
 The project layout and registration lifecycle are inspired by CPR. CAT is used
 as an external dependency, not vendored. See the upstream projects for their
-respective MIT license notices. The two animation libraries are referenced as pinned upstream submodules and
-staged locally without copying their original scripts into the runtime. See
+respective MIT license notices. The two animation libraries are partially vendored as regular Git files with
+pinned source references and an importer for the full libraries. Original
+legacy runtime scripts are not executed. See
 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) for original authors, GPL v3
 license links and distribution considerations. A license for this new project's
 own code has not yet been selected by its owner.

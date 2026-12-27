@@ -6,6 +6,4 @@ coverage/
 .DS_Store
 .env
 .env.*
-
-/assets/animated-spell-effects/
 /assets/.ase-stage-*/

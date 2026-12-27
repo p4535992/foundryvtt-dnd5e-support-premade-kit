@@ -55,17 +55,18 @@ of the legacy animation modules is required for the files present here.
 Sources, credits and original licenses are recorded in
 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 
-| Library | WebM currently committed / upstream | OGG currently committed / upstream |
+| Library | WebM upstream | OGG upstream |
 | --- | ---: | ---: |
-| [Cartoon](https://github.com/jendave/animated-spell-effects-cartoon) | 7 / 845 | 4 / 151 |
-| [Classic](https://github.com/jackkerouac/animated-spell-effects) | 7 / 376 | 0 / 0 |
-| Total | 14 / 1,221 | 4 / 151 |
+| [Cartoon](https://github.com/jendave/animated-spell-effects-cartoon) | 845 | 151 |
+| [Classic](https://github.com/jackkerouac/animated-spell-effects) | 376 | 0 |
+| Total | 1,221 | 151 |
 
 > [!IMPORTANT]
 > This is a partial initial import, not the full 1.33 GB asset library.
-> Eighteen media files (1,104,877 bytes) are committed as original Git blobs.
-> The current index describes only files actually included. Complete the
-> import locally using the procedure below, then commit the remaining files.
+> Media are being committed in batches as original Git blobs. See the
+> [local asset index](assets/animated-spell-effects/index.json) for the exact
+> files currently included. Complete the import in additional batches or use
+> the local procedure below.
 
 From a clean Git checkout with Node.js 20+ and Git installed:
 

@@ -2,8 +2,8 @@ import {MODULE_ID} from './constants.mjs';
 
 export function registerSettings() {
     game.settings.register(MODULE_ID, 'debug', {
-        name: 'DND5ESUPPORTPREMADEKIT.Settings.Debug.Name',
-        hint: 'DND5ESUPPORTPREMADEKIT.Settings.Debug.Hint',
+        name: 'SUPPORTPREMADEKITDND5E.Settings.Debug.Name',
+        hint: 'SUPPORTPREMADEKITDND5E.Settings.Debug.Hint',
         scope: 'client',
         config: true,
         type: Boolean,

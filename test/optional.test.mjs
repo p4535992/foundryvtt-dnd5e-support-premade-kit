@@ -8,7 +8,7 @@ const manifest = JSON.parse(readFileSync(new URL('../module.json', import.meta.u
 const pkg = JSON.parse(readFileSync(new URL('../package.json', import.meta.url), 'utf8'));
 
 test('manifest, package, and runtime share the renamed module identity', () => {
-    assert.equal(MODULE_ID, 'dnd5e-support-premade-kit');
+    assert.equal(MODULE_ID, 'support-premade-kit-dnd5e');
     assert.equal(manifest.id, MODULE_ID);
     assert.equal(pkg.name, MODULE_ID);
     assert.equal(manifest.title, MODULE_TITLE);

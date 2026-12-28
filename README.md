@@ -1,4 +1,4 @@
-# D&D5e Support Premade Kit
+# Support Premade Kit - D&D5e
 
 An independent Foundry VTT module for additional D&D5e premade automations.
 It uses [Coven's Automation Toolkit (CAT)](https://github.com/chrisk123999/covens-automation-toolkit)
@@ -85,16 +85,16 @@ Git credentials after reviewing the import. The assets are not Git-ignored.
 The module itself does not contact the upstream repositories at runtime.
 
 When Sequencer is active, the kit registers its own database at
-`sequencer.ready` using the namespace `dnd5e-support-premade-kit-ase`.
+`sequencer.ready` using the namespace `support-premade-kit-dnd5e-ase`.
 Paths are based on the original filenames. Sounds are available through the
 kit's asset API. For example, with the current committed files:
 
 ```js
-const api = game.modules.get('dnd5e-support-premade-kit').api;
+const api = game.modules.get('support-premade-kit-dnd5e').api;
 const assets = await api.getAnimationAssets();
 const file = await api.getAnimationAssetPath('classic.spell-effects.air.clouds_lightning_circle_01');
 // With Sequencer:
-// await new Sequence().effect().file('dnd5e-support-premade-kit-ase.classic.spell-effects.air.clouds_lightning_circle_01').atLocation(token).play();
+// await new Sequence().effect().file('support-premade-kit-dnd5e-ase.classic.spell-effects.air.clouds_lightning_circle_01').atLocation(token).play();
 ```
 
 The adapter does not execute the old upstream scripts or overwrite their
@@ -197,7 +197,7 @@ test/                        Node unit and lifecycle tests
 
 Requires Node.js 20+ for tests. The browser code uses native ES modules; there
 are no build dependencies or bundling steps yet. To install locally, place the
-project files under `<Foundry user data>/Data/modules/dnd5e-support-premade-kit/` (or
+project files under `<Foundry user data>/Data/modules/support-premade-kit-dnd5e/` (or
 symlink that path to the checkout), start Foundry and enable the module in a D&D5e
 world with CAT enabled. CPR can be enabled or disabled independently.
 
@@ -208,7 +208,7 @@ npm test
 After Foundry has loaded, inspect integration status in the browser console:
 
 ```js
-game.modules.get('dnd5e-support-premade-kit').api.getStatus()
+game.modules.get('support-premade-kit-dnd5e').api.getStatus()
 ```
 
 With CAT active and initialized, expect `macros: 'ready'`, `macroCount: 0`,
@@ -220,7 +220,7 @@ a real Foundry v14 world test is still required. No release URLs are published.
 ## Adding the first automation
 
 Add a CAT-compatible descriptor to the appropriate macro collection. The
-registry supplies `source: 'dnd5e-support-premade-kit'` and the collection's ruleset.
+registry supplies `source: 'support-premade-kit-dnd5e'` and the collection's ruleset.
 Supply the `identifier` and CAT-supported trigger/metadata fields; consult the
 CAT API schema and existing upstream examples for the actual trigger contracts.
 Do not add duplicate identifiers within the same ruleset. Add a corresponding

@@ -19,7 +19,7 @@ test('CAT remains required and optional modules never become hard dependencies',
     const recommended = manifest.relationships.recommends.map(mod => mod.id);
     assert.equal(new Set(recommended).size, recommended.length);
     assert.deepEqual(recommended.sort(), Object.entries(OPTIONAL_MODULES)
-        .filter(([key]) => !['jb2a', 'bossLoot', 'animatedSpellEffectsCartoon', 'animatedSpellEffectsClassic'].includes(key))
+        .filter(([key]) => !['jb2a', 'bossLoot', 'animatedSpellEffectsCartoon', 'animatedSpellEffectsClassic', 'universalAnimations'].includes(key))
         .flatMap(([, spec]) => spec.ids).sort());
 });
 
@@ -49,4 +49,17 @@ test('optional status distinguishes inactive and active modules and asset altern
     assert.deepEqual(status.bossLoot.modules, [{id: 'custom-blfx-id', active: true, version: null}]);
     assert.equal(status.cpr.installed, false);
     assert.equal(modules.size, 6);
+});
+
+test('DFreds Convenient Effects is optional and its status uses the exact module ID', () => {
+    const id = 'dfreds-convenient-effects';
+    assert.ok(manifest.relationships.recommends.some(mod => mod.id === id));
+    assert.ok(!manifest.relationships.requires.some(mod => mod.id === id));
+    assert.deepEqual(getOptionalModuleStatus(new Map()).dfredsConvenientEffects,
+        {installed: false, active: false, modules: []});
+    for (const active of [false, true]) {
+        const modules = new Map([[id, {active, version: '9.3.5'}]]);
+        assert.deepEqual(getOptionalModuleStatus(modules).dfredsConvenientEffects,
+            {installed: true, active, modules: [{id, active, version: '9.3.5'}]});
+    }
 });

@@ -15,7 +15,7 @@ export const OPTIONAL_MODULES = Object.freeze({
     gambitsPremades: {ids: ['gambits-premades']},
     midiItemShowcaseCommunity: {ids: ['midi-item-showcase-community']},
     universalAnimations: {ids: ['universal-animations']},
-    visualActiveEffects: {ids: ['visual-active-effects']},
+    dfredsConvenientEffects: {ids: ['dfreds-convenient-effects']},
     ddbImporter: {ids: ['ddb-importer']},
     tidy5e: {ids: ['tidy5e-sheet']},
     tokenMagicFX: {ids: ['tokenmagic']},

@@ -51,7 +51,7 @@ hard dependency of the kit; individual future automations may need them.
 
 Both Jack Kerouac collections use regular, versioned media files inside
 `assets/animated-spell-effects/`. No Git submodule or separate installation
-of the legacy animation modules is required for the files present here.
+of the legacy animation modules is required.
 Sources, credits and original licenses are recorded in
 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 
@@ -62,11 +62,11 @@ Sources, credits and original licenses are recorded in
 | Total | 1,221 | 151 |
 
 > [!IMPORTANT]
-> This is a partial initial import, not the full 1.33 GB asset library.
-> Media are being committed in batches as original Git blobs. See the
-> [local asset index](assets/animated-spell-effects/index.json) for the exact
-> files currently included. Complete the import in additional batches or use
-> the local procedure below.
+> The complete pinned animation library is committed: 1,372 original media
+> files (1,330,014,938 bytes). See the
+> [local asset index](assets/animated-spell-effects/index.json), which records
+> `complete: true`. No further import is required; the procedure below
+> can reproduce the pinned library.
 
 From a clean Git checkout with Node.js 20+ and Git installed:
 
@@ -107,8 +107,8 @@ meaning of the index's completeness flag.
 
 ## Optional module ecosystem
 
-These are the companion modules listed in the upstream CPR README, plus CPR
-itself. The initial implementation only reports whether they are installed and
+These are candidate companion modules inspired by the upstream CPR README,
+plus CPR itself and DFreds Convenient Effects. The initial implementation only reports whether they are installed and
 active; it does not yet implement feature-specific integrations with them.
 
 | Module | Latest catalog version | Foundry compatibility of that release | Planned integration area / notes |
@@ -116,8 +116,8 @@ active; it does not yet implement feature-specific integrations with them.
 | [Cauldron of Plentiful Resources](https://github.com/chrisk123999/chris-premades) — [Catalog](https://foundryvtt.com/packages/chris-premades) | 2.2.1 | 14–14 (verified 14) | Coexistence with an independent CAT source |
 | [Gambit's Premades](https://foundryvtt.com/packages/gambits-premades) | 3.0.8 | 14.369–14 (verified 14) | Automation coexistence |
 | [Midi Item Showcase Community](https://foundryvtt.com/packages/midi-item-showcase-community) | 2.6.1 | 14–14.999 (verified 14.369) | Automation coexistence |
-| [Universal Animations](https://foundryvtt.com/packages/universal-animations) | 0.4.0 | 13–13.999 (verified 13.348) | ⚠️ No V14-compatible release listed; animation interoperability deferred |
-| [Visual Active Effects](https://foundryvtt.com/packages/visual-active-effects) | 14.0.3 | 14–14 (verified 14) | Active effect presentation; V14 release is available |
+| [Universal Animations](https://foundryvtt.com/packages/universal-animations) | 0.4.0 | 13–13.999 (verified 13.348) | ⚠️ No V14-compatible release listed in the snapshot; diagnostic detection only, not a manifest recommendation |
+| [DFreds Convenient Effects](https://foundryvtt.com/packages/dfreds-convenient-effects) | See catalog | See catalog; live compatibility not tested | Optional active effect management; detection only, no API calls yet |
 | [D&D Beyond Importer](https://foundryvtt.com/packages/ddb-importer/) | 7.7.0 | 14–14 (verified 14) | Imported item compatibility |
 | [Tidy5e Sheet](https://foundryvtt.com/packages/tidy5e-sheet/) | 15.3.0 | 14+ (verified 14) | Character and item sheet compatibility |
 | [Token Magic FX](https://foundryvtt.com/packages/tokenmagic) | 0.8.4 | 14–14 (verified 14.363) | Token effects |
@@ -130,15 +130,14 @@ active; it does not yet implement feature-specific integrations with them.
 > release is available and tested.
 
 > [!NOTE]
-> Visual Active Effects 14.0.3 explicitly supports Foundry V14. Its older
-> update date alone does not make it incompatible. Packages verified on an
-> earlier V14 build are not necessarily verified on 14.371 specifically.
-> Foundry compatibility alone also does not establish D&D5e 6.x compatibility
-> or interoperability with this kit, CAT, or other installed modules.
+> DFreds Convenient Effects is an optional effect management tool, not a
+> replacement for an animation playback engine. Catalog compatibility does
+> not establish D&D5e 6.x compatibility or interoperability with this kit,
+> CAT, or other installed modules. Live-world testing is still required.
 
 The manifest recommends known candidate module IDs without making them required.
 The recommendations are an ecosystem inventory, not a guarantee of
-compatibility; Universal Animations must not be treated as a supported V14 installation.
+compatibility. Universal Animations remains diagnostic-only until a V14-compatible release is available.
 The two Animated Spell Effects source modules are not manifest recommendations. Optional IDs and API versions have not
 been independently checked against all of the providers' manifests. JB2A
 variants and Boss Loot / BLFX are deliberately not individual manifest
@@ -152,7 +151,7 @@ and documented API; title matches alone are not an API contract.
 Independent premade spells, items, class and monster features, with separate
 2014 and 2024 rulesets; opt-in mechanics and quality-of-life extensions;
 optional animation and third-party interoperability. The current version
-provides the registration infrastructure, a partial versioned animation library
+provides the registration infrastructure, a complete versioned animation library
 and diagnostics.
 
 ## Design
@@ -231,7 +230,7 @@ Item compendium only when there is real content, then declare it in `module.json
 
 The project layout and registration lifecycle are inspired by CPR. CAT is used
 as an external dependency, not vendored. See the upstream projects for their
-respective MIT license notices. The two animation libraries are partially vendored as regular Git files with
+respective MIT license notices. The two animation libraries are fully vendored as regular Git files with
 pinned source references and an importer for the full libraries. Original
 legacy runtime scripts are not executed. See
 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) for original authors, GPL v3

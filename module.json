@@ -66,11 +66,7 @@
         "type": "module"
       },
       {
-        "id": "universal-animations",
-        "type": "module"
-      },
-      {
-        "id": "visual-active-effects",
+        "id": "dfreds-convenient-effects",
         "type": "module"
       },
       {

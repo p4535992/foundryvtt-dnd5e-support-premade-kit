@@ -27,13 +27,15 @@ Click a module's catalog link for the current release information.
 | [Foundry VTT](https://foundryvtt.com/) | 14.371 (v14) | [14.371](https://foundryvtt.com/releases/14.371) | V14 stable | Platform |
 | [D&D5e](https://foundryvtt.com/packages/dnd5e) (`dnd5e`) | 6.1.0–6.999 | 6.1.2 | 14.367+ (verified 14) | System |
 | [Coven's Automation Toolkit](https://github.com/chrisk123999/covens-automation-toolkit) (`cat`) — [Catalog](https://foundryvtt.com/packages/cat) | 1.0.1 | 1.0.1 | 14–14 (verified 14) | Direct dependency |
-| [Midi-QOL](https://foundryvtt.com/packages/midi-qol) (`midi-qol`) | 14.7.4 | 14.7.5 | 14.371–14.999 (verified 14.371) | Required by CAT |
-| [Dynamic Active Effects](https://foundryvtt.com/packages/dae) (`dae`) | 14.6.12 | 14.6.14 | 14.371–14.999 (verified 14.371) | Required by CAT |
+| [Midi-QOL](https://foundryvtt.com/packages/midi-qol) (`midi-qol`) | 14.7.4 | 14.7.5 | 14.371–14.999 (verified 14.371) | Direct dependency (also required by CAT) |
+| [Dynamic Active Effects](https://foundryvtt.com/packages/dae) (`dae`) | 14.6.12 | 14.6.14 | 14.371–14.999 (verified 14.371) | Direct dependency (also required by CAT) |
 | [libWrapper](https://foundryvtt.com/packages/lib-wrapper) (`lib-wrapper`) | As specified by CAT | 1.13.5.1 | 0.6.5+ (verified 14) | Required by CAT |
 
-Install CAT and its dependencies according to its manifest. This kit currently
-calls only CAT's public API. These versions are not claims of compatibility
-testing in a live world.
+The manifest declares CAT, Midi-QOL and DAE as direct required modules using
+CAT 1.0.1's minimum versions. Install their transitive dependencies according
+to the upstream manifests. CAT's public API and native Foundry ActiveEffects
+are used; no private Midi-QOL or DAE API is called. These versions do not
+constitute live-world compatibility testing.
 
 ## Modules for animations (optional)
 
@@ -138,13 +140,14 @@ active; it does not yet implement feature-specific integrations with them.
 The manifest recommends known candidate module IDs without making them required.
 The recommendations are an ecosystem inventory, not a guarantee of
 compatibility. Universal Animations remains diagnostic-only until a V14-compatible release is available.
-The two Animated Spell Effects source modules are not manifest recommendations. Optional IDs and API versions have not
-been independently checked against all of the providers' manifests. JB2A
-variants and Boss Loot / BLFX are deliberately not individual manifest
-recommendations: asset variants are alternatives, and exact package IDs can
-vary. Their diagnostic entries may match an installed module's display title as
-well as a known ID. Before adding an integration, verify its precise module ID
-and documented API; title matches alone are not an API contract.
+The two vendored Animated Spell Effects source modules are not recommendations.
+The manifest recommends Sequencer, DFreds, Token Magic FX, JB2A Free
+(`JB2A_DnD5e`) and BLFX Free (`boss-loot-assets-free`), alongside the existing
+D&D5e companion modules. Paid variants remain diagnostic alternatives; do not
+activate conflicting variants together. BLFX editor compatibility with D&D5e
+6.x is not established; media availability does not establish editor support.
+The latest BLFX release manifest was not available for direct inspection.
+Before adding provider API calls, verify the precise module ID and API.
 
 ## Main features (planned)
 
@@ -153,6 +156,23 @@ Independent premade spells, items, class and monster features, with separate
 optional animation and third-party interoperability. The current version
 provides the registration infrastructure, a complete versioned animation library
 and diagnostics.
+
+## Shared runtime infrastructure
+
+The two Support Premade Kits use identical `scripts/core/runtime.mjs` and
+`scripts/core/effects.mjs` implementations for module diagnostics, client
+settings, logging, animation hooks and native ActiveEffect operations.
+D&D5e automation descriptors remain separate (shared, 2014, 2024 and generic)
+and run through CAT/Midi-QOL/DAE. ToV uses native Black Flag automations.
+Neither kit automatically creates or removes effects when enabled.
+
+The public API exposes `getStatus().requiredModules` and `effects.find(actor, key)`,
+`effects.create(actor, key, data)`, and `effects.remove(actor, key)`.
+Effect data must match the target system. Writes require actor ownership; the
+helper tags created effects with this kit's flag and removes only matching
+owned effects. Sequential repeated creation with the same key returns the
+existing effect; concurrent requests are not deduplicated. DFreds and the
+other optional modules are detected but their APIs are not called yet.
 
 ## Design
 
@@ -174,6 +194,7 @@ scripts/
   module.mjs                 Foundry lifecycle and diagnostic API
   constants.mjs              Module IDs and rulesets
   settings.mjs               Client-side debug setting
+  core/                      Shared runtime, hooks, diagnostics and native effects
   integrations/
     cat.mjs                  CAT API adapter
     cpr.mjs                  Optional CPR detection
@@ -199,7 +220,7 @@ Requires Node.js 20+ for tests. The browser code uses native ES modules; there
 are no build dependencies or bundling steps yet. To install locally, place the
 project files under `<Foundry user data>/Data/modules/support-premade-kit-dnd5e/` (or
 symlink that path to the checkout), start Foundry and enable the module in a D&D5e
-world with CAT enabled. CPR can be enabled or disabled independently.
+world with CAT, Midi-QOL and DAE enabled. CPR can be enabled or disabled independently.
 
 ```sh
 npm test

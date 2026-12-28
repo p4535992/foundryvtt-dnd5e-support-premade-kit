@@ -46,6 +46,20 @@
         "compatibility": {
           "minimum": "1.0.1"
         }
+      },
+      {
+        "id": "midi-qol",
+        "type": "module",
+        "compatibility": {
+          "minimum": "14.7.4"
+        }
+      },
+      {
+        "id": "dae",
+        "type": "module",
+        "compatibility": {
+          "minimum": "14.6.12"
+        }
       }
     ],
     "recommends": [
@@ -79,6 +93,14 @@
       },
       {
         "id": "tokenmagic",
+        "type": "module"
+      },
+      {
+        "id": "JB2A_DnD5e",
+        "type": "module"
+      },
+      {
+        "id": "boss-loot-assets-free",
         "type": "module"
       }
     ]

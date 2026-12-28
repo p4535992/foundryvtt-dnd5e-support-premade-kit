@@ -1,7 +1,7 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {MODULE_ID, MODULE_TITLE} from '../scripts/constants.mjs';
+import {MODULE_ID, MODULE_TITLE, REQUIRED_MODULE_IDS} from '../scripts/constants.mjs';
 import {OPTIONAL_MODULES, getOptionalModuleStatus} from '../scripts/integrations/optional.mjs';
 
 const manifest = JSON.parse(readFileSync(new URL('../module.json', import.meta.url), 'utf8'));
@@ -14,13 +14,16 @@ test('manifest, package, and runtime share the renamed module identity', () => {
     assert.equal(manifest.title, MODULE_TITLE);
 });
 
-test('CAT remains required and optional modules never become hard dependencies', () => {
-    assert.deepEqual(manifest.relationships.requires.map(mod => mod.id), ['cat']);
+test('CAT, Midi-QOL and DAE are required and optional modules never become hard dependencies', () => {
+    assert.deepEqual(REQUIRED_MODULE_IDS, ['cat', 'midi-qol', 'dae']);
+    assert.deepEqual(manifest.relationships.requires.map(mod => mod.id), REQUIRED_MODULE_IDS);
+    assert.deepEqual(manifest.relationships.requires.map(mod => mod.compatibility.minimum), ['1.0.1', '14.7.4', '14.6.12']);
     const recommended = manifest.relationships.recommends.map(mod => mod.id);
     assert.equal(new Set(recommended).size, recommended.length);
     assert.deepEqual(recommended.sort(), Object.entries(OPTIONAL_MODULES)
         .filter(([key]) => !['jb2a', 'bossLoot', 'animatedSpellEffectsCartoon', 'animatedSpellEffectsClassic', 'universalAnimations'].includes(key))
-        .flatMap(([, spec]) => spec.ids).sort());
+        .flatMap(([, spec]) => spec.ids).concat(['JB2A_DnD5e', 'boss-loot-assets-free']).sort());
+    assert.ok(recommended.every(id => !REQUIRED_MODULE_IDS.includes(id)));
 });
 
 test('all optional integrations are reported as absent on a minimal installation', () => {

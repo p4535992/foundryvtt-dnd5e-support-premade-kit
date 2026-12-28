@@ -2,14 +2,15 @@ import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {MODULE_ID, MODULE_TITLE} from '../scripts/constants.mjs';
 
-test('module starts with CAT, no CPR, and no registered content', async () => {
+test('module starts with CAT, Midi-QOL and DAE, no CPR, and no registered content', async () => {
     const hooks = new Map();
     const settings = new Map();
     const ownModule = {active: true, packs: new Set()};
     const sourceCalls = [];
     globalThis.Hooks = {once: (name, fn) => hooks.set(name, fn)};
     globalThis.game = {
-        modules: new Map([[MODULE_ID, ownModule], ['cat', {active: true, version: '1.0.1'}]]),
+        modules: new Map([[MODULE_ID, ownModule], ['cat', {active: true, version: '1.0.1'}],
+            ['midi-qol', {active: true, version: '14.7.4'}], ['dae', {active: true, version: '14.6.12'}]]),
         settings: {
             register: (id, name, data) => settings.set(`${id}.${name}`, data.default),
             get: (id, name) => settings.get(`${id}.${name}`)
@@ -30,6 +31,8 @@ test('module starts with CAT, no CPR, and no registered content', async () => {
         assert.equal(status.source, 'ready');
         assert.equal(status.compendiumsScanned, false);
         assert.equal(status.cat.apiAvailable, true);
+        assert.ok(Object.values(status.requiredModules).every(mod => mod.active));
+        assert.equal(typeof ownModule.api.effects.create, 'function');
         assert.equal(status.cpr.active, false);
         assert.equal(status.optionalModules.cpr.active, false);
         assert.equal(status.optionalModules.sequencer.active, false);

@@ -9,7 +9,7 @@ export const OPTIONAL_MODULES = Object.freeze({
         ids: ['JB2A_DnD5e', 'jb2a_patreon'],
         title: /\bJB2A\b|Jules\s*(?:&|and)\s*Ben/i
     },
-    // Diagnostic only: upstream modules are not needed for the staged media.
+    // Diagnostic only: upstream modules are not needed for the vendored media.
     animatedSpellEffectsCartoon: {ids: ['animated-spell-effects-cartoon']},
     animatedSpellEffectsClassic: {ids: ['animated-spell-effects']},
     gambitsPremades: {ids: ['gambits-premades']},
@@ -19,7 +19,7 @@ export const OPTIONAL_MODULES = Object.freeze({
     ddbImporter: {ids: ['ddb-importer']},
     tidy5e: {ids: ['tidy5e-sheet']},
     tokenMagicFX: {ids: ['tokenmagic']},
-    bossLoot: {ids: [], title: /\bBoss\s*Loot\b|\bBLFX\b/i}
+    bossLoot: {ids: ['boss-loot-assets-free', 'boss-loot-assets-premium'], title: /\bBoss\s*Loot\b|\bBLFX\b/i}
 });
 
 // The display-name fallback is diagnostic only. Never use a title match to
